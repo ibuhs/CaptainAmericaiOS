@@ -15,13 +15,13 @@ The game is also in [Xenith](https://github.com/ibuhs/Xenith), one app for all o
 | Area | Observed behavior |
 | --- | --- |
 | macOS | Title, save slot creation, menus, a new game, the opening scene and about 20 minutes of the prologue in the trenches, with fights, a defeat and a restart from the checkpoint. Continue Game loaded the save after a restart. The renderer paused and resumed |
-| iPhone Duo | The first launch built the recorded shaders, then the title and menus ran at 60 FPS. After 30 seconds in another app the game came back at 60 FPS |
+| iPhone Duo | In Xenith, 7.7 minutes from the title into the prologue at 60 FPS. In the game's own app, the title and menus at 60 FPS, and the game came back at 60 FPS after 30 seconds in another app |
 | Xenith on macOS | Started twice in one process with Assassin's Creed III in between. Each start returned to the library |
 | Disc | The executable's hash verified |
 
 ### Known issues
 
-The campaign has been played on the Mac only in the prologue. Later chapters have not been reached, and the challenge maps open only after the campaign unlocks them. The story levels are packed into `DATA.0` to `DATA.2` on the disc, and no level select was found, so the recorded shaders cover the prologue and the menus.
+The campaign has been played on the Mac only in the prologue. Later chapters have not been reached, and the challenge maps open only after the campaign unlocks them. The story levels are packed into `DATA.0` to `DATA.2` on the disc, and no level select was found, so the recorded shaders cover the menus and the prologue as far as it was played.
 
 ## How it works
 
@@ -149,7 +149,9 @@ In Settings, **Background shader compilation** takes effect after fully closing 
 
 ## Performance
 
-On the iPhone Duo, the first launch with the disc built the 314 bundled pipelines in 2.4 seconds. The title and menus then ran at 58.6 to 60.0 FPS in every window of 300 frames, with the GPU 18–35% busy, at heat 1, using 560–650 MB. After 30 seconds in another app the renderer resumed, and the next full windows measured 60.0 FPS.
+On the iPhone Duo, in Xenith, a session of 7.7 minutes from the title into the prologue held 59.8 to 60.1 FPS in 86 of 91 windows of 300 frames. The lowest window measured 57.9 FPS, the longest frame took 163 ms, and 5 of about 27,000 frames took longer than 50 ms, while new shaders were built. The GPU was 17–33% busy in the menus and up to 91% in play, at heat 0 and 1, with at most 1.2 GB in use. Xenith built the 314 bundled pipelines in 2.1 seconds before the title. That session recorded 58 more pipelines, which build 2 bundles (372 in all).
+
+In the game's own app the first launch built the 314 bundled pipelines in 2.4 seconds. The title and menus then ran at 58.6 to 60.0 FPS in every window, using 560–650 MB. After 30 seconds in another app the renderer resumed, and the next full windows measured 60.0 FPS.
 
 On an Apple Silicon Mac, muted, the game presents at 60 frames per second. In a 26-minute session (title, menus, the opening scene and about 20 minutes of scripted play in the prologue), 295 of 302 windows of 300 frames measured 59.9 to 60.1 FPS. The lowest measured 57.3 FPS, the longest frame took 184 ms and the GPU was 7–37% busy at heat 0.
 
