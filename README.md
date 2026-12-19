@@ -209,16 +209,6 @@ Patches 0008, 0009 and 0011–0016 apply to the Vulkan fallback. On Metal, the a
 | `tools/`, `templates/` | Disc verification, shader merging and registration template |
 | `local/` | Ignored private build files |
 
-## Repository layout
-
-| Path | Contents |
-| --- | --- |
-| `ios-app/`, `ios-cpu/` | UIKit host, controls, audio and CPU build |
-| `mac-app/` | Windowed test host and scripted SDL gamepad |
-| `metal-driver/` | Renderer adapter, patches and build scripts |
-| `tools/`, `templates/` | Disc verification, shader merging and registration template |
-| `local/` | Ignored private build files |
-
 ## License
 
 The runtime patches and registration template retain the [ReXGlue license](third-party/ReXGlue-LICENSE). The driver headers mirror XeniOS and Xenia interfaces and retain their [license notice](third-party/XeniOS-LICENSE). The game and its assets belong to their respective owners.
