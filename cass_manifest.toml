@@ -1,0 +1,22 @@
+template_dir = "templates"
+
+[project]
+name = "cass"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+# Found by grepping the first codegen for the r13 store and restore (guide section 7).
+setjmp_address = 0x8267E020
+longjmp_address = 0x8267DD00
+
+[vector_math]
+vexptefp = "exact"
+
+[functions]
+# Shared tails: the end of sub_82216D18 and of sub_82226660 (a hashed type check) is also reached by
+# a plain `b` from other functions. Each reads only r3 and r4, so it becomes a function of its own.
+"0x82216DA0" = { size = 0x78 }
+"0x82226688" = { size = 0x78 }

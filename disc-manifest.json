@@ -1,0 +1,13 @@
+{
+  "title": "Captain America: Super Soldier",
+  "title_id": "53450858",
+  "version": "0.0.0.2",
+  "discs": {
+    "1": {
+      "media_id": "74041439",
+      "executables": {
+        "default.xex": "8653b966e74a6bcfe7535c6b23a287ccfe50d486a1e4c7ec083758a70c342d9f"
+      }
+    }
+  }
+}
